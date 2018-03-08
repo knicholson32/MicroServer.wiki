@@ -1,20 +1,6 @@
 # Messages
 MicroServer relies on a series of correctly formed Websocket messages in JSON format. The complete command list and response messages are outlined in this document.
 
-## Response Codes
-MicroServer uses response codes to directly inform the client the status of the request:
-
-| Code | Meaning                                        |
-| -----|:----------------------------------------------:|
-| 0    | Refused connection, probably too many clients. |
-| 1    | Successful request process.                    |
-| 2    | Unknown command.                               |
-| 3    | Malformed message.                             |
-| 4    | Invalid pairing key.                           |
-| 5    | General error.                                 |
-| 6    | Initial key pairing.                           |
-| 7    | File/Directory update.                         |
-
 ## Message Format
 Messages follow a very strict format. All requests and responses are handled via the JSON format, which is very easily accessible in Javascript. 
 
@@ -59,7 +45,7 @@ Expanded:
 ```
 - `code`: Server response code, as defined in the "Response Codes" section.
 - `msg`: Text representation of the response code, or a description of an error.
-- `data`: Array of returned data. Varies for each command.
+- `data`: Array or object of returned data. Varies for each command.
 - `callback`: Returned callback string from client request.
 - `cmd`: Command that this response is fulfilling. For example, a `tree` request would yield a `tree` response.
 
@@ -89,11 +75,25 @@ An example of this with the above example data is: "`gy2o61nxy-pa88w0r4`" (No sp
 2. Run an MD5 hash on this string. [More information on MD5 hashes](https://en.wikipedia.org/wiki/MD5). Many libraries exist for all languages to generate this hash.
 3. Save the result as the pairing string. For all messages to the server, use this result in the `key` field.
 
+## Response Codes
+MicroServer uses response codes to directly inform the client the status of the request:
+
+| Code | Meaning                                        |
+| -----|:----------------------------------------------:|
+| 0    | Refused connection, probably too many clients. |
+| 1    | Successful request process.                    |
+| 2    | Unknown command.                               |
+| 3    | Malformed message.                             |
+| 4    | Invalid pairing key.                           |
+| 5    | General error.                                 |
+| 6    | Initial key pairing.                           |
+| 7    | File/Directory update.                         |
+
 ## Commands
 Many commands exist to facilitate the usage of the file system:
 
 ### `tree`
-The tree command can be used to get every file and directory present on the server. This is useful for generating a file tree on the client machine.
+The `tree` command can be used to get every file and directory present on the server. This is useful for generating a file tree on the client machine.
 #### Example Request:
 ``` JSON
 {
@@ -103,7 +103,7 @@ The tree command can be used to get every file and directory present on the serv
 }
 ```
 `request` takes an array with 2 arguments:
-- `0`: This specifies that the client is requesting a tree command.
+- `0`: This specifies that the client is requesting a `tree` command.
 - `1`: This specifies the directory for which to start the tree at. 
 
 #### Example Response:
@@ -134,3 +134,42 @@ All files and directories are presented in array format, in the `data` field. Ea
 - `type`: Entity type. Can be "`file`" or "`dir`".
 - `path`: Full path to the entity.
 - `ext`: File extension, if applicable.
+
+### `load`
+The `load` command can be used to get get a file on the server. This is how files are retrieved from the server.
+#### Example Request:
+``` JSON
+{
+ "key":"key_here",
+ "request":["load","utf-8","file.txt"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 3 arguments:
+- `0`: This specifies that the client is requesting a `load` command.
+- `1`: This specifies what encoding the client is requesting. [Information on encoding.](https://www.wikiwand.com/en/Character_encoding)
+- `2`: This specifies the file for which to load. A full file path is expected, similar to how files are listed with the `tree` command.
+
+#### Example Response:
+Files and directories will be recursively scanned, and the following response will be generated:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":
+  {
+   "name":"file1.txt",
+   "size":19,
+   "enc":"utf-8",
+   "data":"This is filler text"
+  },
+ "callback":"callback_here",
+ "cmd":"load"
+}
+```
+
+The returned file is presented in the following format:
+- `name`: File name. Does not use full path.
+- `size`: Size (in bytes) of the requested file.
+- `enc`: The current encoding being used. This will be the same as the requested encoding.
+- `data`: File data. Depends slightly on the encoding, but in most cases, this will be in string form.
