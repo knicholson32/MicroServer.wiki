@@ -151,7 +151,7 @@ The `load` command can be used to get get a file on the server. This is how file
 - `2`: This specifies the file for which to load. A full file path is expected, similar to how files are listed with the `tree` command.
 
 #### Example Response:
-Files and directories will be recursively scanned, and the following response will be generated:
+The following response will be generated upon a successful load:
 ```JSON
 {
  "code":1,
@@ -173,3 +173,121 @@ The returned file is presented in the following format:
 - `size`: Size (in bytes) of the requested file.
 - `enc`: The current encoding being used. This will be the same as the requested encoding.
 - `data`: File data. Depends slightly on the encoding, but in most cases, this will be in string form.
+
+### `save`
+The `save` command can be used to save or update a file on the server.
+#### Example Request:
+``` JSON
+{
+ "key":"key_here",
+ "request":["save","utf-8","./file1.txt","file update!"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 4 arguments:
+- `0`: This specifies that the client is requesting a `save` command.
+- `1`: This specifies what encoding the client is requesting. [Information on encoding.](https://www.wikiwand.com/en/Character_encoding)
+- `2`: This specifies the file for which to save. A full file path is expected, similar to how files are listed with the `tree` command.
+- `3`: This specifies the actual data to save, in the encoding specified in argument `1`.
+
+#### Example Response:
+The following response will be generated upon a successful save:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":[],
+ "callback":"callback_here",
+ "cmd":"save"
+}
+```
+
+No data is returned with this command. The successful response code signifies a successful file save.
+
+### `delete`
+The `delete` command can be used to delete a file or directory on the server.
+#### Example Request:
+``` JSON
+{
+ "key":"key_here",
+ "request":["delete","./file1.txt"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 2 arguments:
+- `0`: This specifies that the client is requesting a `delete` command.
+- `1`: This specifies the file for which to delete. A full file path is expected, similar to how files are listed with the `tree` command.
+
+_Note that this command will not ask for confirmation, and there is no way to undo a file or folder delete._
+
+#### Example Response:
+The following response will be generated upon a successful file delete:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":[],
+ "callback":"callback_here",
+ "cmd":"delete"
+}
+```
+
+No data is returned with this command. The successful response code signifies a successful file delete. 
+
+### `move`
+The `move` command can be used to move a file or directory to another location on the server.
+#### Example Request:
+``` JSON
+{
+ "key":"key_here",
+ "request":["move","./file1.txt","./tmp/file2.txt"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 3 arguments:
+- `0`: This specifies that the client is requesting a `delete` command.
+- `1`: This specifies the file for which to move. A full file path is expected, similar to how files are listed with the `tree` command.
+- `2`: This specifies the location for which to move the file to. A full file path is expected, similar to how files are listed with the `tree` command.
+
+#### Example Response:
+The following response will be generated upon a successful file move:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":[],
+ "callback":"callback_here",
+ "cmd":"move"
+}
+```
+
+No data is returned with this command. The successful response code signifies a successful file move.
+
+### `copy`
+The `copy` command can be used to copy a file on the server to another location. Directory copying is not currently supported. (Issue #1)
+#### Example Request:
+``` JSON
+{
+ "key":"key_here",
+ "request":["copy","./file1.txt","./tmp/file2.txt"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 3 arguments:
+- `0`: This specifies that the client is requesting a `delete` command.
+- `1`: This specifies the file for which to copy. A full file path is expected, similar to how files are listed with the `tree` command.
+- `2`: This specifies the location for which to copy the file to. A full file path is expected, similar to how files are listed with the `tree` command.
+
+#### Example Response:
+The following response will be generated upon a successful file copy:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":[],
+ "callback":"callback_here",
+ "cmd":"copy"
+}
+```
+
+No data is returned with this command. The successful response code signifies a successful file copy.
