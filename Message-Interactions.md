@@ -52,7 +52,7 @@ Expanded:
 ## Pairing Key
 To ensure the server is only taking to valid clients, a pairing key is used. This key requires a password and a session ID, and can be used to ensure only authorized users have access to the files served by MicroServer
 ### Password
-Upon starting MicroServer, a password (or key) can be specified by using the `-key` argument command. If no password is provided by the user upon startup, MicroServer will use the default key stored in the `key` config variable (`pa88w0r4`). This password must be known by the client, as it will be used to generate the pairing key.
+Upon starting MicroServer, a password (or key) can be specified by using the `-key` argument command. If no password is provided by the user upon startup, MicroServer will use the default key stored in the `key` config variable (`pa88w0r4` by default). This password must be known by the client, as it will be used to generate the pairing key.
 ### Session ID
 Upon initial connect to MicroServer, the client will receive a _Key Pairing_ message. This message follows the format below:
 ```JSON
@@ -66,7 +66,7 @@ Expanded:
  "data": "gy2o61nxy"
 }
 ```
-Notice that the response code `6` was returned, specifying a pairing key message. The string in the `data` field is the session ID, and is the second bit of data needed to create the pairing key. In the example above, the session ID is `gy2o61nxy`
+Notice that the response code `6` was returned, specifying a pairing key message. The string in the `data` field is the session ID, and is the second source of data needed to create the pairing key. In the example above, the session ID is `gy2o61nxy`
 
 ### Pairing Key Creation
 Once the _Key Pairing_ message has been received, the client can generate the pairing key for later use. 
@@ -97,7 +97,7 @@ The `tree` command can be used to get every file and directory present on the se
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["tree","./"],
  "callback":"callback_here"
 }
@@ -140,7 +140,7 @@ The `load` command can be used to get get a file on the server. This is how file
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["load","utf-8","file.txt"],
  "callback":"callback_here"
 }
@@ -179,7 +179,7 @@ The `save` command can be used to save or update a file on the server.
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["save","utf-8","./file1.txt","file update!"],
  "callback":"callback_here"
 }
@@ -209,7 +209,7 @@ The `delete` command can be used to delete a file or directory on the server.
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["delete","./file1.txt"],
  "callback":"callback_here"
 }
@@ -239,7 +239,7 @@ The `move` command can be used to move a file or directory to another location o
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["move","./file1.txt","./tmp/file2.txt"],
  "callback":"callback_here"
 }
@@ -268,7 +268,7 @@ The `copy` command can be used to copy a file on the server to another location.
 #### Example Request:
 ``` JSON
 {
- "key":"key_here",
+ "key":"pairing_key_here",
  "request":["copy","./file1.txt","./tmp/file2.txt"],
  "callback":"callback_here"
 }
