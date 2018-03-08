@@ -291,3 +291,22 @@ The following response will be generated upon a successful file copy:
 ```
 
 No data is returned with this command. The successful response code signifies a successful file copy.
+
+## File Change Broadcast
+Any time a file is changed by a user of the MicroServer file system, all other users are notified of a file change. The message take the following format:
+```JSON
+{
+ "code":7,
+ "msg":"directory/file update",
+ "data":["./my_path/here.txt","this is the file data","update"],
+ "callback":"file_tree_refresh",
+ "cmd":"file_tree_refresh"
+}
+```
+`data` contains an array with 3 arguments:
+- `0`: The path of the file that has been updated.
+- `1`: The data that the file now contains. Note that this sends the entire file.
+- `2`: The type of interaction this broadcast contains. Currently, "`update`" is the only supported interaction.
+
+Note that both `callback` and `cmd` are set to "file_tree_refresh". Since this message is not a response to a query, the `callback` and `cmd` fields are set by MicroServer.
+
