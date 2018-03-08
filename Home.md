@@ -53,3 +53,6 @@ MicroServer uses a javascript `config.js` configuration file to modify settings.
 | key         | 'pa88w0r4'   | Default password key if a key is not supplied via `-key` on startup.      |
 | directory   | './files'    | Local file directory that the server will host for clients.               |
 | log         | './.log'     | Log file name / location that the server will post log updates to.        |
+| ssl         | false        | Sets whether the system should init using SSL. Requires further config.   |
+| cert        | './cert.pem' | Path to SSL cert.pem file. Used only if SSL is active.                    |
+| key         | './key.pem'  | Path to SSL key.pem file. Used only if SSL is active.                     |
