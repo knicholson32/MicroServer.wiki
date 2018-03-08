@@ -2,6 +2,8 @@
 
 MicroServer is a websocket file server developed for [Micro](https://github.com/npnicholson/Micro). With it, Micro can interact with a file server as if there was a file tree in the browser.
 
+[View the message list.](https://github.com/knicholson32/MicroServer/wiki/Message-List)
+
 ## Installation
 This server requires [npm](https://www.npmjs.com/) (and by extension, [node.js](https://nodejs.org/en/)). Ensure these are installed:
 ```shell
