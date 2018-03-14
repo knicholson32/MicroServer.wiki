@@ -117,12 +117,16 @@ Files and directories will be recursively scanned, and the following response wi
    {
     "type":"file",
     "path":"file1.txt",
-    "ext":".txt"
+    "ext":".txt",
+    "hash":"file_name_hash",
+    "fp":"file_fingerprint"
    },
    {
     "type":"dir",
     "path":"tmp",
     "ext":""
+    "hash":"dir_name_hash",
+    "fp":""
    }
  ],
  "callback":"callback_here",
@@ -134,6 +138,8 @@ All files and directories are presented in array format, in the `data` field. Ea
 - `type`: Entity type. Can be "`file`" or "`dir`".
 - `path`: Full path to the entity.
 - `ext`: File extension, if applicable.
+- `hash`: File name hash.
+- `fp`: Hash of file contents. Can be used as a fingerprint to detect file changes.
 
 ### `load`
 The `load` command can be used to get get a file on the server. This is how files are retrieved from the server.
@@ -300,7 +306,8 @@ Any time a file is changed by a user of the MicroServer file system, all other u
  "msg":"directory/file update",
  "data":["./my_path/here.txt","this is the file data","update"],
  "callback":"file_tree_refresh",
- "cmd":"file_tree_refresh"
+ "cmd":"file_tree_refresh",
+ "fp":"file_fingerprint"
 }
 ```
 `data` contains an array with 3 arguments:
