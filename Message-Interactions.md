@@ -288,7 +288,7 @@ The following response will be generated upon a successful file move:
 No data is returned with this command. The successful response code signifies a successful file move.
 
 ### `copy`
-The `copy` command can be used to copy a file on the server to another location. Directory copying is not currently supported. (Issue #1)
+The `copy` command can be used to copy a file on the server to another location.
 #### Example Request:
 ``` JSON
 {
@@ -315,6 +315,35 @@ The following response will be generated upon a successful file copy:
 ```
 
 No data is returned with this command. The successful response code signifies a successful file copy.
+
+### `fingerprint`
+The `fingerprint` command can be used to retrieve the fingerprint hash from a file on the server. Directories will return a hash of `""`.
+#### Example Request:
+``` JSON
+{
+ "key":"pairing_key_here",
+ "request":["fingerprint","./file1.txt"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 2 arguments:
+- `0`: This specifies that the client is requesting a `delete` command.
+- `1`: This specifies the file for which to retrieve the fingerprint.
+
+#### Example Response:
+The following response will be generated upon a successful file fingerprint retrieval:
+```JSON
+{
+ "code":1,
+ "msg":"200 OK",
+ "data":"file_hash_here",
+ "callback":"callback_here",
+ "cmd":"copy"
+}
+```
+
+The returned fingerprint is presented in the following format:
+- `0`: File fingerprint
 
 ## File Change Broadcast
 Any time a file is changed by a user of the MicroServer file system, all other users are notified of a file change. The message take the following format:
