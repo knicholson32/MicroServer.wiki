@@ -186,7 +186,7 @@ The returned file is presented in the following format:
 
 ### `save`
 The `save` command can be used to save or update a file on the server.
-#### Example Request:
+#### Example Request (Overwrite):
 ``` JSON
 {
  "key":"pairing_key_here",
@@ -197,6 +197,20 @@ The `save` command can be used to save or update a file on the server.
 `request` takes an array with 4 arguments:
 - `0`: This specifies that the client is requesting a `save` command.
 - `1`: This specifies what encoding the client is requesting. [Information on encoding.](https://www.wikiwand.com/en/Character_encoding)
+- `2`: This specifies the file for which to save. A full file path is expected, similar to how files are listed with the `tree` command.
+- `3`: This specifies the actual data to save, in the encoding specified in argument `1`.
+
+#### Example Request (Append):
+``` JSON
+{
+ "key":"pairing_key_here",
+ "request":["save","append","./file1.txt","file append!"],
+ "callback":"callback_here"
+}
+```
+`request` takes an array with 4 arguments:
+- `0`: This specifies that the client is requesting a `save` command.
+- `1`: This specifies what encoding the client is requesting. [Information on encoding.](https://www.wikiwand.com/en/Character_encoding) Since `append` was specified in this case, `utf-8` is used.
 - `2`: This specifies the file for which to save. A full file path is expected, similar to how files are listed with the `tree` command.
 - `3`: This specifies the actual data to save, in the encoding specified in argument `1`.
 
