@@ -31,12 +31,16 @@ Expanded:
    {
     "type":"file",
     "path":"file1.txt",
-    "ext":".txt"
+    "ext":".txt",
+    "hash":"file_name_hash",
+    "fp":"file_fingerprint"
    },
    {
     "type":"dir",
     "path":"tmp",
-    "ext":""
+    "ext":"",
+    "hash":"dir_name_hash",
+    "fp":""
    }
  ],
  "callback":"callback_here",
@@ -124,7 +128,7 @@ Files and directories will be recursively scanned, and the following response wi
    {
     "type":"dir",
     "path":"tmp",
-    "ext":""
+    "ext":"",
     "hash":"dir_name_hash",
     "fp":""
    }
