@@ -360,7 +360,14 @@ Any time a file is changed by a user of the MicroServer file system, all other u
 `data` contains an array with 3 arguments:
 - `0`: The path of the file that has been updated.
 - `1`: The data that the file now contains. Note that this sends the entire file.
-- `2`: The type of interaction this broadcast contains. Currently, "`update`" is the only supported interaction.
+- `2`: The type of interaction this broadcast contains. 
+
+The supported interaction types (arg `2`) are balow:
+
+- `update` signifies a file update. The contents of the update will be passed in as arg `1`.
+- `delete` signifies a file delete. Arg `1` will be empty.
+- `move` signifies a file move. Arg `1` will be the new path to the file.
+- `copy` signifies a file copy. Arg `1` will be the path to the new file.
 
 Note that both `callback` and `cmd` are set to "file_tree_refresh". Since this message is not a response to a query, the `callback` and `cmd` fields are set by MicroServer.
 
