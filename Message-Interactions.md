@@ -54,9 +54,9 @@ Expanded:
 - `cmd`: Command that this response is fulfilling. For example, a `tree` request would yield a `tree` response.
 
 ## Pairing Key
-To ensure the server is only taking to valid clients, a pairing key is used. This key requires a password and a session ID, and can be used to ensure only authorized users have access to the files served by MicroServer
-### Password
-Upon starting MicroServer, a password (or key) can be specified by using the `-key` argument command. If no password is provided by the user upon startup, MicroServer will use the default key stored in the `key` config variable (`pa88w0r4` by default). This password must be known by the client, as it will be used to generate the pairing key.
+To ensure the server is only taking to valid clients, a pairing key is used. This key requires a username, a password, and a session ID. All users must be configured in the server config before they can be used.
+### Username and Password
+Upon wanting to connect to MicroServer, prompt the user for a username and password. These will be used, along with the Session ID, to create the pairing key. The single default username and password is `root` and `password`.
 ### Session ID
 Upon initial connect to MicroServer, the client will receive a _Key Pairing_ message. This message follows the format below:
 ```JSON
@@ -74,10 +74,10 @@ Notice that the response code `6` was returned, specifying a pairing key message
 
 ### Pairing Key Creation
 Once the _Key Pairing_ message has been received, the client can generate the pairing key for later use. 
-1. Generate the pairing string: `session_id` + '-' + `password`. 
-An example of this with the above example data is: "`gy2o61nxy-pa88w0r4`" (No spaces or new-lines.)
-2. Run an MD5 hash on this string. [More information on MD5 hashes](https://en.wikipedia.org/wiki/MD5). Many libraries exist for all languages to generate this hash.
-3. Save the result as the pairing string. For all messages to the server, use this result in the `key` field.
+1. Generate the pairing string: `username`+'\_'+`password`+'\_'+`session_id`. 
+An example of this with the above example data is: "`root_password_gy2o61nxy`" (No spaces or newlines.)
+2. Run an MD5 hash on this string. [More information on MD5 hashes](https://en.wikipedia.org/wiki/MD5). Many libraries exist for all languages to generate this hash. [MD5 for NPM](https://www.npmjs.com/package/md5), [MD5 for Browser](https://github.com/blueimp/JavaScript-MD5).
+3. Save the result as the pairing string. For all messages to the server, use this result in the `key` field. This will tell the server which user each connection is.
 
 ## Response Codes
 MicroServer uses response codes to directly inform the client the status of the request:
